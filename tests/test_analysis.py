@@ -62,6 +62,11 @@ def test_convergence():
     assert "oscillating" in convergence.observed_order(h, [1.0, 2.0, 1.5, 1.8])["warnings"][0]
 
 
+def chars(name):
+    """Exodus name row as single characters (netCDF4 1.7.4 on Python 3.10 fails on stringtochar arrays)."""
+    return np.array([list(name.ljust(33))], "S1")
+
+
 def write_exodus(path):
     netCDF4 = pytest.importorskip("netCDF4")
     with netCDF4.Dataset(path, "w") as ds:
@@ -75,12 +80,12 @@ def write_exodus(path):
         for c, v in zip("xyz", ([0, 1, 0, 1], [0, 0, 1, 1], [0, 0, 1, 2]), strict=True):
             ds.createVariable(f"coord{c}", "f8", ("num_nodes",))[:] = v
         names = ds.createVariable("name_nod_var", "S1", ("num_nod_var", "len_name"))
-        names[:] = netCDF4.stringtochar(np.array(["Temperature"], dtype="S33"))
+        names[:] = chars("Temperature")
         var = ds.createVariable("vals_nod_var1", "f8", ("time_step", "num_nodes"))
         var[0, :] = [300, 300, 300, 300]
         var[1, :] = [300, 310, 320, 330]
         nsn = ds.createVariable("ns_names", "S1", ("num_node_sets", "len_name"))
-        nsn[:] = netCDF4.stringtochar(np.array(["Top"], dtype="S33"))
+        nsn[:] = chars("Top")
         ds.createVariable("node_ns1", "i4", ("num_nod_ns1",))[:] = [3, 4]
 
 
