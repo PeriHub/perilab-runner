@@ -1,0 +1,5 @@
+[Info] Step: 120 / 50298 [2.4e-05 s]
+
+[1795688492.4] signal (7): Bus error
+in expression starting at none:1
+srun: error: node042: task 3: Bus error

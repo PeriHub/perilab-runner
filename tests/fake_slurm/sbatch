@@ -1,0 +1,8 @@
+#!/bin/bash
+# fake sbatch: runs the job script synchronously and records the final state for the fake sacct
+[[ $1 == --parsable ]] && shift
+n=$(( $(cat "$FAKE_REMOTE/.jobid" 2>/dev/null || echo 1000) + 1 ))
+echo $n > "$FAKE_REMOTE/.jobid"
+if bash "$1" > "slurm-$n.out" 2>&1; then st=COMPLETED; else st=FAILED; fi
+echo "$st|2026-11-28T10:00:00|2026-11-28T10:00:05" > "$FAKE_REMOTE/.sacct_$n"
+echo "$n;fakecluster"

@@ -1,0 +1,39 @@
+# User config: copy to ~/.config/perilab-runner/backends.toml (or set PERILAB_RUNNER_CONFIG) and fill in the
+# <placeholders>. Never commit the filled-in file. Delete the backends you do not use.
+# $VARS are expanded locally, except $HOME, which stays literal and is expanded on the remote side.
+
+# Optional: PeriLab.jl git checkout, used by `perilab-run invalidate --before <commit>`
+# perilab_repo = "<path-to-PeriLab.jl>"
+
+# Every backend also accepts: ranks, threads (defaults per job), poll_interval (s), max_parallel (jobs at once),
+# preflight_time_limit ("00:15:00").
+
+[backends.my-api]
+type = "api"
+url = "http://<host>:<port>"
+max_parallel = 4            # jobs at once
+max_parallel_ranks = 16     # total MPI ranks at once (e.g. container /dev/shm limit)
+retries = 3                 # resubmissions after the server reports "interrupted"
+
+[backends.my-cluster]
+type = "slurm"
+host = "<ssh-alias>"        # from ~/.ssh/config, key-based, BatchMode
+account = "<account>"
+partition = "<partition>"
+modules = ["<module>"]      # loaded inside the job script on the compute node
+julia = "julia"
+julia_project = "$HOME/<julia-env>"
+workdir = "$HOME/<run-dir>"
+ranks = 16
+time_limit = "24:00:00"
+sbatch_options = ["--mem=64G"]   # extra #SBATCH lines
+time_factor = 2.0           # time limit = runtime estimate x factor (capped at time_limit), see `estimate`
+max_parallel = 20           # own jobs in squeue at once (used by --backend auto)
+remote_python = "<python-with-perilab-runner>"   # for analyze --remote
+env = { SOME_VAR = "$HOME/<path>" }   # exported in the job script; $HOME expanded remotely
+precompile = true           # run a precompile job after PeriLab updates
+
+[backends.local]
+type = "local"
+julia_project = "<path-to-PeriLab.jl>"
+# mpiexec = "mpiexec"       # used when a case asks for more than 1 rank

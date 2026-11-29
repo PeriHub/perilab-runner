@@ -1,0 +1,6 @@
+#!/bin/bash
+# fake ssh: runs the command locally with $FAKE_REMOTE as home, after a login banner on stdout like real clusters
+while [[ $1 == -* ]]; do [[ $1 == -o ]] && shift; shift; done
+shift  # host
+echo "Welcome to the fake cluster. Quota: plenty."
+cd "$FAKE_REMOTE" && HOME="$FAKE_REMOTE" exec bash -c "$*"

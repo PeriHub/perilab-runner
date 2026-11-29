@@ -1,0 +1,12 @@
+# Project config: copy to perilab-run.toml in the project root. Machine-specific overrides go to
+# perilab-run.local.toml next to it (git-ignored), with the same structure.
+
+backend = "<backend-name>"           # a name from backends.toml
+backends = ["<backend-name>"]        # allowed for --backend auto, in order of preference
+cases = "<cases-dir>"                # relative to this file
+pull = ["*.csv", "*.log", "*.txt"]   # default; Exodus only with --exodus
+
+# per-study overrides
+[studies.<study-name>]
+ranks = 4
+time_limit = "02:00:00"

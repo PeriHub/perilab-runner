@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "perilab-runner"
+version = "0.1.0.dev0"
+description = "Headless runner and evaluator for PeriLab simulations (HTTP API, Slurm, local)"
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "requests",
+    "pyyaml",
+    "tomli; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+analysis = ["numpy", "netCDF4"]
+mcp = ["mcp>=2.1"]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+perilab-run = "perilab_runner.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["perilab_runner"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

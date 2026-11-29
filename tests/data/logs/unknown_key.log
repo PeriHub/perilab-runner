@@ -1,0 +1,5 @@
+[Info] Read input file model.yaml
+[Error] Input errors (1):
+  Models.Thermal Models.Thermal.Heat of Fusion: unknown key — did you mean "Heat Of Fusion"?
+[Summary] status=aborted error="Input errors (1): Models.Thermal Models.Thermal.Heat of Fusion: unknown key"
+[Summary] commit=1a2b3c4d-dirty licensed_modules= ranks=1 nodes=0

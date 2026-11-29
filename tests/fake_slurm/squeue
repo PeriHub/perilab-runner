@@ -1,0 +1,4 @@
+#!/bin/bash
+# fake squeue: job ids listed in $FAKE_REMOTE/.squeue
+cat "$FAKE_REMOTE/.squeue" 2>/dev/null
+true

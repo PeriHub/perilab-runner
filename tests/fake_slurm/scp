@@ -1,0 +1,8 @@
+#!/bin/bash
+# fake scp: host:path -> $FAKE_REMOTE/path (relative to the remote home), then cp
+while [[ $1 == -* ]]; do [[ $1 == -o ]] && shift; shift; done
+args=()
+for a in "$@"; do
+    if [[ $a == *:* && $a != /* ]]; then args+=("$FAKE_REMOTE/${a#*:}"); else args+=("$a"); fi
+done
+exec cp "${args[@]}"

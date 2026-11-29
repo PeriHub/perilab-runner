@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "perilab-runner": {
+      "command": "uvx",
+      "args": ["-q", "--from", "${CLAUDE_PLUGIN_ROOT:-.}[mcp]", "perilab-run", "mcp"]
+    }
+  }
+}

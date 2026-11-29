@@ -1,0 +1,9 @@
+#!/bin/bash
+# fake julia/PeriLab: CSV in results/, log and importer mesh next to the deck (SPEC §11); fails with FAKE_JULIA_FAIL
+mkdir -p results
+printf 'Time,Fx\n0.005,1.0\n0.01,2.0\n' > results/out.csv
+echo "exodus" > results/out.e
+printf 'PeriLab\nCommit: abc1234\n[Summary] done\n' > model_2026_11_28_10_00_00.log
+echo "mesh" > model_mesh.txt
+if [ -n "$FAKE_JULIA_FAIL" ]; then echo "ERROR: boom" >&2; exit 1; fi
+echo "perilab-runner: done in 0.1 s"

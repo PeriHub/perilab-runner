@@ -1,0 +1,11 @@
+{
+  "name": "perihub",
+  "owner": {"name": "PeriHub"},
+  "plugins": [
+    {
+      "name": "perilab-runner",
+      "source": "./",
+      "description": "Run and evaluate PeriLab simulations (HTTP API, Slurm, local): skill plus MCP server"
+    }
+  ]
+}

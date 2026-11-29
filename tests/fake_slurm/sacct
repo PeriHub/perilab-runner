@@ -1,0 +1,5 @@
+#!/bin/bash
+# fake sacct: prints the state recorded by the fake sbatch
+while [ $# -gt 0 ]; do [ "$1" = -j ] && id=$2; shift; done
+cat "$FAKE_REMOTE/.sacct_$id" 2>/dev/null
+true

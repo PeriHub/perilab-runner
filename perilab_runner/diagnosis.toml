@@ -1,0 +1,37 @@
+# Known failure patterns: `regex` (Python syntax, case-insensitive) is searched in the logs -> `hint`.
+# Add entries here; no code change needed.
+
+[[pattern]]
+name = "unknown key"
+regex = 'unknown key'
+hint = "version difference between backends: this PeriLab version does not know the key (compare versions with preflight)"
+
+[[pattern]]
+name = "field does not exist"
+regex = 'field\b.{0,120}does not exists?'
+hint = "missing pre-calculation: enable the required field under Models > Pre Calculation Global"
+
+[[pattern]]
+name = "SIGBUS"
+regex = 'SIGBUS|bus error|signal \(?7\)?\b'
+hint = "shared memory exhausted: reduce parallel ranks (max_parallel_ranks of the backend)"
+
+[[pattern]]
+name = "NaN / Inf"
+regex = '(?-i:\bNaN\b|\bInf\b)|nan_detected=true'
+hint = "numerical instability: reduce dt or the safety factor"
+
+[[pattern]]
+name = "time limit"
+regex = 'DUE TO TIME LIMIT|slurm state TIMEOUT'
+hint = "Slurm time limit reached: the estimate was too low (AM/multistep runs slow down later); raise the backend's time_factor or set time_limit for the study"
+
+[[pattern]]
+name = "MPI library mismatch"
+regex = 'symbol lookup error.{0,200}(mpi|pmix)'
+hint = "Julia mixes its bundled MPI with the cluster's: add MPIPreferences to the Julia environment and run MPIPreferences.use_system_binary() with the MPI module loaded; OPAL_PREFIX must point to that MPI (the job script sets it for Open MPI)"
+
+[[pattern]]
+name = "input file not found"
+regex = 'no such file|\bfile\b.{0,120}(does not exist|not found)|(could not|cannot|unable to) (open|find|read)\b.{0,60}\bfile'
+hint = "check case files: every file the deck references must be in the case folder"

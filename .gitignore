@@ -1,0 +1,18 @@
+# endpoints and private settings (SPEC §10)
+backends.toml
+*.local.toml
+.env
+forbidden.txt
+
+# simulation data
+results/
+cases/
+
+# python
+__pycache__/
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/

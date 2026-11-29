@@ -1,0 +1,8 @@
+{
+  "name": "perilab-runner",
+  "version": "0.1.0",
+  "description": "Run and evaluate PeriLab simulations (HTTP API, Slurm, local): skill plus MCP server",
+  "license": "BSD-3-Clause",
+  "repository": "https://github.com/PeriHub/perilab-runner",
+  "keywords": ["peridynamics", "PeriLab", "simulation", "slurm"]
+}
